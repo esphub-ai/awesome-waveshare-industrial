@@ -1,0 +1,12 @@
+{
+  "id": "6767f4cb-46cd-4b2e-8e65-4227899f9c75",
+  "name": "ESP32-S3 Industrial RGB Blink",
+  "description": "Blink the onboard addressable LED on GPIO38 at low brightness.",
+  "boards": [
+    "waveshare/esp32-s3-eth-8di-8ro",
+    "waveshare/esp32-s3-eth-8di-8ro-c",
+    "waveshare/esp32-s3-poe-eth-8di-8do",
+    "waveshare/esp32-s3-relay-6ch"
+  ],
+  "upstream": "https://github.com/espressif/esp-idf/blob/f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0/examples/get-started/blink/main/blink_example_main.c"
+}
