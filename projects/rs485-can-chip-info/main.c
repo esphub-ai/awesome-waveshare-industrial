@@ -5,5 +5,6 @@
 void app_main(void)
 {
     ESP_ERROR_CHECK(eh_agent_start());
+    ESP_ERROR_CHECK(eh_manage_wifi());
     example_chip_info("ESP32-S3-RS485-CAN");
 }
