@@ -28,6 +28,8 @@ EspHub projects and firmware examples for the **Waveshare ESP32-S3 Industrial** 
 | `rs485-can-chip-info` | ESP32-S3-RS485-CAN Chip Info | `waveshare/esp32-s3-rs485-can` | `ef1358c3-9932-4012-a961-673eaf26d3b7` |
 | `io-controller` | Waveshare ESP32-S3 Industrial I/O Controller | `waveshare/esp32-s3-poe-eth-8di-8do`, `waveshare/esp32-s3-eth-8di-8ro` | `9160e0c7-e4d6-4e5a-bb3e-99d0ef57539a` |
 
+The community I/O Controller targets the 8DI/8DO and 8DI/8RO boards. The [8DI/8RO-C pin map](https://www.waveshare.com/wiki/ESP32-S3-ETH-8DI-8RO-C) routes CAN to GPIO17/18, which the upstream firmware uses for RS-485. That variant needs a separate bus configuration and hardware validation.
+
 ## Local Validation & Build
 
 ```bash
