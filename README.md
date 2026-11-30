@@ -29,8 +29,11 @@ EspHub projects and firmware examples for the **Waveshare ESP32-S3 Industrial** 
 | `rs485-can-chip-info` | ESP32-S3-RS485-CAN Chip Info | `waveshare/esp32-s3-rs485-can` | `ef1358c3-9932-4012-a961-673eaf26d3b7` |
 | `eth-web-cam` | ESP32-S3 Ethernet Camera | `waveshare/esp32-s3-eth`, `waveshare/esp32-s3-poe-eth` | `0850fd4f-7c4b-45a9-a80b-ddcfb9d1d53b` |
 | `rs485-wled-web-control` | ESP32-S3-RS485-WLED Web Control | `waveshare/esp32-s3-rs485-wled` | `dc06591f-d1d6-4b31-9ef7-91f0c1bdf4da` |
+| `io-controller` | Waveshare ESP32-S3 Industrial I/O Controller | `waveshare/esp32-s3-poe-eth-8di-8do`, `waveshare/esp32-s3-eth-8di-8ro` | `9160e0c7-e4d6-4e5a-bb3e-99d0ef57539a` |
 
 The CAN-2CH and RS485-WLED projects retain their Waveshare hotspots and web consoles at `http://192.168.4.1`. With saved EspHub Wi-Fi credentials, the firmware also joins a Wi-Fi network for remote management. Use the EspHub device controls to enter the bootloader once the agent connects.
+
+The community I/O Controller targets the 8DI/8DO and 8DI/8RO boards. The [8DI/8RO-C pin map](https://www.waveshare.com/wiki/ESP32-S3-ETH-8DI-8RO-C) routes CAN to GPIO17/18, which the upstream firmware uses for RS-485. That variant needs a separate bus configuration and hardware validation.
 
 ## Local Validation & Build
 
