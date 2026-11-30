@@ -1,0 +1,53 @@
+--- a/ESP-IDF/example/13_ETH_Web_CAM/main/eth_web_cam.c
++++ b/ESP-IDF/example/13_ETH_Web_CAM/main/eth_web_cam.c
+@@ -1,5 +1,6 @@
+ #include "cam_web.h"
+ #include "esp_event.h"
++#include "eh_agent.h"
+ #include "esp_log.h"
+ #include "esp_netif.h"
+ #include "freertos/FreeRTOS.h"
+@@ -23,13 +24,19 @@
+     cam_web_set_index_provider(app_get_camera_index);
+     ESP_ERROR_CHECK(esp_netif_init());
+     ESP_ERROR_CHECK(esp_event_loop_create_default());
++    ESP_ERROR_CHECK(eh_agent_start());
+     events = xEventGroupCreate();
+     esp_eth_handle_t eth;
+     esp_netif_t *netif;
+     ESP_ERROR_CHECK(w5500_board_initialize(true, &eth, &netif));
+     ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_ETH_GOT_IP, got_ip, NULL));
+-    ESP_ERROR_CHECK(cam_web_camera_init());
+     ESP_ERROR_CHECK(esp_eth_start(eth));
+     xEventGroupWaitBits(events, GOT_IP_BIT, pdFALSE, pdTRUE, portMAX_DELAY);
++    esp_err_t camera = cam_web_camera_init();
++    if (camera != ESP_OK) {
++        ESP_LOGW(TAG, "Camera unavailable (%s); Ethernet and EspHub remain available",
++                 esp_err_to_name(camera));
++        return;
++    }
+     ESP_ERROR_CHECK(cam_web_start());
+ }
+--- a/ESP-IDF/example/eth_w5500_common/w5500_board.c
++++ b/ESP-IDF/example/eth_w5500_common/w5500_board.c
+@@ -5,6 +5,7 @@
+ #include "esp_check.h"
+ #include "esp_eth_mac_spi.h"
+ #include "esp_eth_phy.h"
++#include "esp_mac.h"
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
+ 
+@@ -77,9 +78,10 @@
+ 
+     esp_eth_config_t eth_config = ETH_DEFAULT_CONFIG(mac, phy);
+     ESP_ERROR_CHECK(esp_eth_driver_install(&eth_config, eth_handle));
+-    const uint8_t mac_address[6] = {0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED};
++    uint8_t mac_address[6];
++    ESP_RETURN_ON_ERROR(esp_read_mac(mac_address, ESP_MAC_ETH), TAG, "read Ethernet MAC");
+     ESP_ERROR_CHECK(esp_eth_ioctl(*eth_handle, ETH_CMD_S_MAC_ADDR,
+-                                  (void *)mac_address));
++                                  mac_address));
+ 
+     esp_netif_config_t netif_config = ESP_NETIF_DEFAULT_ETH();
+     *eth_netif = esp_netif_new(&netif_config);

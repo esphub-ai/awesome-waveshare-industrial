@@ -1,0 +1,48 @@
+diff --git a/examples/ESP-IDF-v5.5.2/01_WIFI_AP/components/esp_bsp/bsp_web.c b/examples/ESP-IDF-v5.5.2/01_WIFI_AP/components/esp_bsp/bsp_web.c
+index f4315b0..c31db40 100644
+--- a/examples/ESP-IDF-v5.5.2/01_WIFI_AP/components/esp_bsp/bsp_web.c
++++ b/examples/ESP-IDF-v5.5.2/01_WIFI_AP/components/esp_bsp/bsp_web.c
+@@ -17,10 +17,10 @@
+ #include "esp_netif.h"
+ #include "esp_timer.h"
+ #include "esp_wifi.h"
++#include "esphub_apsta.h"
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/semphr.h"
+ #include "freertos/task.h"
+-#include "nvs_flash.h"
+
+ typedef struct {
+     bool used;
+@@ -471,6 +471,7 @@ static esp_err_t start_web(void)
+ {
+     httpd_config_t cfg = HTTPD_DEFAULT_CONFIG();
+     cfg.max_uri_handlers = 20;
++    cfg.open_fn = esphub_ap_clients_only;
+     ESP_RETURN_ON_ERROR(httpd_start(&s_httpd, &cfg), TAG, "http server start failed");
+     ESP_RETURN_ON_ERROR(register_uri("/", root_handler), TAG, "register / failed");
+     ESP_RETURN_ON_ERROR(register_uri("/getRateConfig", rate_config_handler), TAG, "register getRateConfig failed");
+@@ -494,14 +495,6 @@ static esp_err_t start_web(void)
+
+ static esp_err_t wifi_ap_init(void)
+ {
+-    esp_err_t err = nvs_flash_init();
+-    if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        err = nvs_flash_init();
+-    }
+-    ESP_RETURN_ON_ERROR(err, TAG, "nvs init failed");
+-    ESP_RETURN_ON_ERROR(esp_netif_init(), TAG, "netif init failed");
+-    ESP_RETURN_ON_ERROR(esp_event_loop_create_default(), TAG, "event loop failed");
+     esp_netif_t *ap = esp_netif_create_default_wifi_ap();
+     if (!ap) {
+         return ESP_ERR_NO_MEM;
+@@ -530,7 +523,7 @@ static esp_err_t wifi_ap_init(void)
+     if (strlen(WS_AP_PASS) == 0) {
+         cfg.ap.authmode = WIFI_AUTH_OPEN;
+     }
+-    ESP_RETURN_ON_ERROR(esp_wifi_set_mode(WIFI_MODE_AP), TAG, "wifi mode failed");
++    ESP_RETURN_ON_ERROR(esphub_prepare_uplink(), TAG, "setup EspHub uplink failed");
+     ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_AP, &cfg), TAG, "wifi config failed");
+     ESP_RETURN_ON_ERROR(esp_wifi_start(), TAG, "wifi start failed");
+     ESP_LOGI(TAG, "AP IP address: 192.168.4.1");
