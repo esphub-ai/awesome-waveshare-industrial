@@ -1,0 +1,21 @@
+{
+  "id": "dc06591f-d1d6-4b31-9ef7-91f0c1bdf4da",
+  "name": "ESP32-S3-RS485-WLED Web Control",
+  "description": "Waveshare’s native ESP-IDF web console for RS485 serial communication, WS2812 lighting, and audio recording and playback.",
+  "boards": [
+    "waveshare/esp32-s3-rs485-wled"
+  ],
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/light-and-audio.png",
+      "is_cover": false
+    }
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-RS485-WLED/tree/2e7d5977dd2eea6ff3360fc6627d81564d88b066/Example/ESP-IDF-6.0.2/04_Main_wifi_ap",
+  "tags": [],
+  "author_id": "waveshare"
+}
