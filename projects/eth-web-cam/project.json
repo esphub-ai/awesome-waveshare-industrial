@@ -8,5 +8,14 @@
   ],
   "upstream": "https://files.waveshare.com/wiki/ESP32-S3-ETH/ESP32-S3-ETH-Demo.zip",
   "tags": [],
-  "author_id": "waveshare"
+  "author_id": "waveshare",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/capture.png"
+    }
+  ]
 }
