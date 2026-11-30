@@ -22,10 +22,14 @@ EspHub projects and firmware examples for the **Waveshare ESP32-S3 Industrial** 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
 | `can-2ch-chip-info` | ESP32-S3-CAN-2CH Chip Info | `waveshare/esp32-s3-can-2ch` | `c104c6d3-d9d4-47e6-96b3-5b76ceac2946` |
+| `can-2ch-web-console` | ESP32-S3-CAN-2CH Web Console | `waveshare/esp32-s3-can-2ch` | `d5357538-187b-43e3-9038-63b21dba304b` |
 | `eth-rgb-blink` | ESP32-S3-ETH RGB Blink | `waveshare/esp32-s3-eth`, `waveshare/esp32-s3-poe-eth` | `3462bb0a-0094-46ba-8fca-0c407a287feb` |
 | `relay-1ch-chip-info` | ESP32-S3-Relay-1CH Chip Info | `waveshare/esp32-s3-relay-1ch` | `060608b6-942d-4d77-ae81-f385292e67f3` |
 | `rgb-blink` | ESP32-S3 Industrial RGB Blink | `waveshare/esp32-s3-eth-8di-8ro`, `waveshare/esp32-s3-eth-8di-8ro-c`, `waveshare/esp32-s3-poe-eth-8di-8do`, `waveshare/esp32-s3-relay-6ch` | `6767f4cb-46cd-4b2e-8e65-4227899f9c75` |
 | `rs485-can-chip-info` | ESP32-S3-RS485-CAN Chip Info | `waveshare/esp32-s3-rs485-can` | `ef1358c3-9932-4012-a961-673eaf26d3b7` |
+| `rs485-wled-web-control` | ESP32-S3-RS485-WLED Web Control | `waveshare/esp32-s3-rs485-wled` | `dc06591f-d1d6-4b31-9ef7-91f0c1bdf4da` |
+
+The CAN-2CH and RS485-WLED projects retain their Waveshare hotspots and web consoles at `http://192.168.4.1`. With saved EspHub Wi-Fi credentials, the firmware also joins a Wi-Fi network for remote management. Use the EspHub device controls to enter the bootloader once the agent connects.
 
 ## Local Validation & Build
 

@@ -10,10 +10,13 @@ export const versionPattern =
 
 const sharedBuildFiles = new Set(["sdk.version", "scripts/build.py", ".github/workflows/projects.yml"]);
 const sharedBuildPrefixes = ["common/", "projects/common/"];
+const apstaPrefix = "common/apsta/";
+const apstaProjects = ["can-2ch-web-console", "rs485-wled-web-control"];
 const metadataFilePattern = /^(?:project\.json|.*\.(?:webp|png|jpe?g))$/i;
 
 function isSharedBuildInput(file) {
-  return sharedBuildFiles.has(file) || sharedBuildPrefixes.some((prefix) => file.startsWith(prefix));
+  return sharedBuildFiles.has(file) ||
+    (!file.startsWith(apstaPrefix) && sharedBuildPrefixes.some((prefix) => file.startsWith(prefix)));
 }
 
 function splitTarget(target) {
@@ -120,6 +123,12 @@ export function planBuilds({
     buildSet = new Set();
     metadataSet = new Set();
     for (const file of changedFiles) {
+      if (file.startsWith(apstaPrefix)) {
+        for (const slug of apstaProjects) {
+          if (bySlug.has(slug)) buildSet.add(slug);
+        }
+        continue;
+      }
       if (!file.startsWith("projects/")) continue;
       const parts = file.split("/");
       const slug = parts[1];

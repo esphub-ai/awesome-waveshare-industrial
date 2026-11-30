@@ -1,0 +1,60 @@
+diff --git a/Example/ESP-IDF-6.0.2/04_Main_wifi_ap/components/wifi_web/wifi_web.c b/Example/ESP-IDF-6.0.2/04_Main_wifi_ap/components/wifi_web/wifi_web.c
+index 9bfb7d8..3d0a38b 100644
+--- a/Example/ESP-IDF-6.0.2/04_Main_wifi_ap/components/wifi_web/wifi_web.c
++++ b/Example/ESP-IDF-6.0.2/04_Main_wifi_ap/components/wifi_web/wifi_web.c
+@@ -11,6 +11,7 @@
+ #include "esp_log.h"
+ #include "esp_netif.h"
+ #include "esp_wifi.h"
++#include "esphub_apsta.h"
+ #include "light_service.h"
+ #include "rs485_service.h"
+
+@@ -367,7 +368,7 @@ static esp_err_t wifi_init_softap(void)
+         wifi_config.ap.authmode = WIFI_AUTH_OPEN;
+     }
+
+-    ESP_RETURN_ON_ERROR(esp_wifi_set_mode(WIFI_MODE_AP), TAG, "set AP mode failed");
++    ESP_RETURN_ON_ERROR(esphub_prepare_uplink(), TAG, "setup EspHub uplink failed");
+     ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_AP, &wifi_config), TAG, "set AP config failed");
+     ESP_RETURN_ON_ERROR(esp_wifi_start(), TAG, "wifi start failed");
+     ESP_LOGI(TAG, "WiFi AP started: ssid=%s password=%s ip=192.168.4.1", AP_SSID, AP_PASSWORD);
+@@ -382,6 +383,7 @@ esp_err_t wifi_web_start(void)
+     config.uri_match_fn = httpd_uri_match_wildcard;
+     config.stack_size = 12288;
+     config.max_uri_handlers = 20;
++    config.open_fn = esphub_ap_clients_only;
+
+     ESP_RETURN_ON_ERROR(httpd_start(&s_server, &config), TAG, "http server start failed");
+
+diff --git a/Example/ESP-IDF-6.0.2/04_Main_wifi_ap/main/main.c b/Example/ESP-IDF-6.0.2/04_Main_wifi_ap/main/main.c
+index c5c726e..b79c12f 100644
+--- a/Example/ESP-IDF-6.0.2/04_Main_wifi_ap/main/main.c
++++ b/Example/ESP-IDF-6.0.2/04_Main_wifi_ap/main/main.c
+@@ -4,26 +4,13 @@
+ #include "esp_err.h"
+ #include "esp_log.h"
+ #include "light_service.h"
+-#include "nvs_flash.h"
+ #include "rs485_service.h"
+ #include "wifi_web.h"
+
+ static const char *TAG = "main";
+
+-static esp_err_t init_nvs(void)
+-{
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_RETURN_ON_ERROR(nvs_flash_erase(), TAG, "nvs erase failed");
+-        ret = nvs_flash_init();
+-    }
+-    return ret;
+-}
+-
+ void app_main(void)
+ {
+-    ESP_ERROR_CHECK(init_nvs());
+-
+     ESP_ERROR_CHECK(rs485_service_init());
+     ESP_ERROR_CHECK(light_service_init());
+     ESP_ERROR_CHECK(audio_service_init());
