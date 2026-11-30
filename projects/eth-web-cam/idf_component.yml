@@ -1,0 +1,3 @@
+dependencies:
+  eth_cam:
+    path: "${EH_PROJECT_DIR}/eth_cam"
