@@ -1,0 +1,21 @@
+{
+  "id": "9160e0c7-e4d6-4e5a-bb3e-99d0ef57539a",
+  "name": "Waveshare ESP32-S3 Industrial I/O Controller",
+  "description": "Community full ESP-IDF firmware with a web console, automation rules, MQTT, Modbus, CAN, Ethernet and Wi-Fi.",
+  "boards": [
+    "waveshare/esp32-s3-poe-eth-8di-8do",
+    "waveshare/esp32-s3-eth-8di-8ro"
+  ],
+  "upstream": "https://github.com/hennejg/waveshare-ESP32-S3-io/tree/bd78451de8fe874d4882add7db36a45a5d517e41/apps/full",
+  "tags": [],
+  "author_id": "esphub",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/digital-input.png"
+    }
+  ]
+}

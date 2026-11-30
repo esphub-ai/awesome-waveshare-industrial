@@ -1,0 +1,93 @@
+--- a/apps/full/main/main.c
++++ b/apps/full/main/main.c
+@@ -7,6 +7,7 @@
+ #include <esp_netif.h>
+ #include <esp_spiffs.h>
+ #include <esp_event.h>
++#include "eh_agent.h"
+ #include <esp_wifi.h>
+ #include <esp_coexist.h>
+ #ifdef CONFIG_BT_ENABLED
+@@ -322,12 +323,7 @@
+     s_net_ready_mux = xSemaphoreCreateMutex();
+     if (!s_net_ready_mux) ESP_LOGE(TAG, "network start mutex: out of memory");
+     sntp_sync_init();
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK(ret);
++    ESP_ERROR_CHECK(eh_agent_start());
+ 
+     ESP_ERROR_CHECK(app_config_init());
+     app_time_apply_tz();   /* local time for cron + UI display; applied before scripting starts */
+@@ -427,8 +423,6 @@
+     /* The IP stack and Ethernet in either case: in ETH-only mode this path
+        used to skip them along with WiFi and Matter, and the board came up
+        with no network at all. */
+-    esp_netif_init();
+-    esp_event_loop_create_default();
+     if (!eth_only)
+         esp_netif_create_default_wifi_sta();
+ 
+@@ -471,8 +465,6 @@
+ 
+ #ifndef CONFIG_APP_MATTER_ENABLE
+     /* Non-Matter path: Ethernet init here (Matter path already did it above). */
+-    esp_netif_init();
+-    esp_event_loop_create_default();
+     esp_event_handler_register(IP_EVENT,   IP_EVENT_STA_LOST_IP, on_ip_lost,  NULL);
+     esp_event_handler_register(IP_EVENT,   IP_EVENT_ETH_LOST_IP, on_ip_lost,  NULL);
+     esp_err_t eth_ret = eth_init(on_eth_ready);
+@@ -529,6 +521,17 @@
+         esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_AP_START, on_wifi_ap, NULL);
+         wifi_config_set_eth_only_callback(on_eth_only_requested);
+         wifi_config_set_eth_available_fn(is_eth_connected);
++        char *saved_ssid = NULL;
++        wifi_config_get(&saved_ssid, NULL);
++        if (!saved_ssid) {
++            eh_wifi_config_t network = {0};
++            if (eh_wifi_list(&network, 1) > 0) {
++                esp_err_t err = wifi_config_set(network.ssid, network.password);
++                if (err != ESP_OK) ESP_LOGW(TAG, "Could not import EspHub Wi-Fi: %s", esp_err_to_name(err));
++            }
++            explicit_bzero(&network, sizeof(network));
++        }
++        free(saved_ssid);
+         wifi_config_init("Waveshare (192.168.4.1)", NULL, on_wifi_ready);
+ #endif
+ 
+--- a/components/esp32-wifi-bootstrap/src/wifi_config.c
++++ b/components/esp32-wifi-bootstrap/src/wifi_config.c
+@@ -39,6 +39,7 @@
+ #include <esp_timer.h>
+ #include <esp_log.h>
+ #include <nvs_flash.h>
++#include "eh_agent.h"
+ #include <nvs.h>
+ 
+ #include <http_parser.h>
+@@ -512,6 +513,11 @@
+         char ssid[SSID_HTML_MAX];
+         html_escape(ssid, sizeof(ssid), ssid_param->value, 32);
+         esp_err_t stored = store_credentials(ssid_param->value, password_param ? password_param->value : "");
++        if (stored == ESP_OK) {
++                esp_err_t shared = eh_wifi_add(ssid_param->value,
++                    password_param && password_param->value ? password_param->value : "", false);
++                if (shared != ESP_OK) ERROR("EspHub WiFi sync failed: %s", esp_err_to_name(shared));
++        }
+         form_params_free(form);
+ 
+         if (stored != ESP_OK) {
+--- a/components/esp32-wifi-bootstrap/CMakeLists.txt
++++ b/components/esp32-wifi-bootstrap/CMakeLists.txt
+@@ -2,7 +2,7 @@
+     SRCS "src/wifi_config.c" "src/form_urlencoded.c" "src/wifi_config_util.c"
+     INCLUDE_DIRS "include" "content"
+     PRIV_INCLUDE_DIRS "src"
+-    PRIV_REQUIRES esp_wifi esp_event esp_netif nvs_flash esp_timer http_parser
++    PRIV_REQUIRES eh_agent esp_wifi esp_event esp_netif nvs_flash esp_timer http_parser
+ )
+ 
+ # A lost WiFi link is retried by the network monitor, never answered with a
