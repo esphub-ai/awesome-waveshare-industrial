@@ -1,7 +1,7 @@
 {
   "id": "ef1358c3-9932-4012-a961-673eaf26d3b7",
   "name": "ESP32-S3-RS485-CAN Chip Info",
-  "description": "Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-RS485-CAN based on espressif/esp-idf hello world example (tag v5.5.4). Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
   "boards": [
     "waveshare/esp32-s3-rs485-can"
   ],

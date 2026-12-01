@@ -1,7 +1,7 @@
 {
   "id": "d5357538-187b-43e3-9038-63b21dba304b",
   "name": "ESP32-S3-CAN-2CH Web Console",
-  "description": "Waveshare’s native ESP-IDF web console for two CAN channels, live frame logs, and RTC-scheduled CAN messages.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-CAN-2CH (commit ef21625d) for Waveshare ESP32-S3-CAN-2CH. Waveshare’s native ESP-IDF web console for two CAN channels, live frame logs, and RTC-scheduled CAN messages.",
   "boards": [
     "waveshare/esp32-s3-can-2ch"
   ],
