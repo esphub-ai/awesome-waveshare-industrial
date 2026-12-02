@@ -1,9 +1,0 @@
-{
-  "id": "c104c6d3-d9d4-47e6-96b3-5b76ceac2946",
-  "name": "ESP32-S3-CAN-2CH Chip Info",
-  "description": "EspHub adaptation for Waveshare ESP32-S3-CAN-2CH based on espressif/esp-idf hello world example (tag v5.5.4). Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
-  "boards": [
-    "waveshare/esp32-s3-can-2ch"
-  ],
-  "upstream": "https://github.com/espressif/esp-idf/blob/v5.5.4/examples/get-started/hello_world/main/hello_world_main.c"
-}
