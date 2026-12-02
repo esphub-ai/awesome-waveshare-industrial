@@ -1,9 +1,0 @@
-{
-  "id": "060608b6-942d-4d77-ae81-f385292e67f3",
-  "name": "ESP32-S3-Relay-1CH Chip Info",
-  "description": "EspHub adaptation for Waveshare ESP32-S3-Relay-1CH based on espressif/esp-idf hello world example (tag v5.5.4). Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
-  "boards": [
-    "waveshare/esp32-s3-relay-1ch"
-  ],
-  "upstream": "https://github.com/espressif/esp-idf/blob/v5.5.4/examples/get-started/hello_world/main/hello_world_main.c"
-}
