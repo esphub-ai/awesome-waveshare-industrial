@@ -1,7 +1,7 @@
 {
   "id": "6767f4cb-46cd-4b2e-8e65-4227899f9c75",
   "name": "ESP32-S3 Industrial RGB Blink",
-  "description": "Blink the onboard addressable LED on GPIO38 at low brightness.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-ETH-8DI-8RO, Waveshare ESP32-S3-ETH-8DI-8RO-C, Waveshare ESP32-S3-POE-ETH-8DI-8DO, and Waveshare ESP32-S3-Relay-6CH based on espressif/esp-idf blink example (commit f5c3654a). Blink the onboard addressable LED on GPIO38 at low brightness.",
   "boards": [
     "waveshare/esp32-s3-eth-8di-8ro",
     "waveshare/esp32-s3-eth-8di-8ro-c",

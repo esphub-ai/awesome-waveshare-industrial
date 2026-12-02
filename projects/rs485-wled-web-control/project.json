@@ -1,7 +1,7 @@
 {
   "id": "dc06591f-d1d6-4b31-9ef7-91f0c1bdf4da",
   "name": "ESP32-S3-RS485-WLED Web Control",
-  "description": "Waveshare’s native ESP-IDF web console for RS485 serial communication, WS2812 lighting, and audio recording and playback.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-RS485-WLED (commit 2e7d5977) for Waveshare ESP32-S3-RS485-WLED. Waveshare’s native ESP-IDF web console for RS485 serial communication, WS2812 lighting, and audio recording and playback.",
   "boards": [
     "waveshare/esp32-s3-rs485-wled"
   ],

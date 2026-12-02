@@ -1,7 +1,7 @@
 {
   "id": "9160e0c7-e4d6-4e5a-bb3e-99d0ef57539a",
   "name": "Waveshare ESP32-S3 Industrial I/O Controller",
-  "description": "Community full ESP-IDF firmware with a web console, automation rules, MQTT, Modbus, CAN, Ethernet and Wi-Fi.",
+  "description": "EspHub port of hennejg/waveshare-ESP32-S3-io (commit bd78451d) for Waveshare ESP32-S3-POE-ETH-8DI-8DO and Waveshare ESP32-S3-ETH-8DI-8RO. Community full ESP-IDF firmware with a web console, automation rules, MQTT, Modbus, CAN, Ethernet and Wi-Fi.",
   "boards": [
     "waveshare/esp32-s3-poe-eth-8di-8do",
     "waveshare/esp32-s3-eth-8di-8ro"
