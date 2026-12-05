@@ -2,6 +2,14 @@
 
 EspHub projects and firmware examples for the **Waveshare ESP32-S3 Industrial** series.
 
+## On EspHub
+
+[EspHub](https://esphub.ai) gives coding agents such as Claude Code, Codex, and Cursor MCP tools to build, wirelessly OTA-flash, roll back, and remotely access ESP32 boards. The projects in this repository are published to the EspHub catalog and can be installed over the air.
+
+- **Board pages:** [Waveshare ESP32-S3-ETH](https://esphub.ai/boards/waveshare/esp32-s3-eth) · [Waveshare ESP32-S3-ETH-8DI-8RO](https://esphub.ai/boards/waveshare/esp32-s3-eth-8di-8ro) · [Waveshare ESP32-S3-ETH-8DI-8RO-C](https://esphub.ai/boards/waveshare/esp32-s3-eth-8di-8ro-c) · [Waveshare ESP32-S3-POE-ETH](https://esphub.ai/boards/waveshare/esp32-s3-poe-eth) · [Waveshare ESP32-S3-POE-ETH-8DI-8DO](https://esphub.ai/boards/waveshare/esp32-s3-poe-eth-8di-8do) · [Waveshare ESP32-S3-Relay-1CH](https://esphub.ai/boards/waveshare/esp32-s3-relay-1ch) · [Waveshare ESP32-S3-Relay-6CH](https://esphub.ai/boards/waveshare/esp32-s3-relay-6ch) · [Waveshare ESP32-S3-CAN-2CH](https://esphub.ai/boards/waveshare/esp32-s3-can-2ch) · [Waveshare ESP32-S3-RS485-CAN](https://esphub.ai/boards/waveshare/esp32-s3-rs485-can) · [Waveshare ESP32-S3-RS485-WLED](https://esphub.ai/boards/waveshare/esp32-s3-rs485-wled)
+- **Project pages:** [ESP32-S3-CAN-2CH Web Console](https://esphub.ai/projects/esp32-s3-can-2ch-web-console) · [ESP32-S3 Ethernet Camera](https://esphub.ai/projects/esp32-s3-ethernet-camera) · [ESP32-S3-RS485-WLED Web Control](https://esphub.ai/projects/esp32-s3-rs485-wled-web-control) · [Waveshare ESP32-S3 Industrial I/O Controller](https://esphub.ai/projects/waveshare-esp32-s3-industrial-i-o-controller)
+- **Browse:** [All Waveshare boards](https://esphub.ai/boards/waveshare) · [All ESP32 boards](https://esphub.ai/boards) · [All projects](https://esphub.ai/projects)
+
 ## Supported Boards
 
 | Board ID | Model | SoC | Flash | PSRAM |
